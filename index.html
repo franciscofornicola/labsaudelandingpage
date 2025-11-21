@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFindr - Transição Justa para o Futuro do Trabalho</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Sua carreira evolui,</span>
+                    <span class="title-line">nós garantimos a transição</span>
+                </h1>
+                <p class="hero-subtitle">Transforme a automação e a IA em oportunidades de requalificação humana e social</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('gamificacao')">
+                        Começar Agora
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('sobre')">
+                        Saiba Mais
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div id="model3d-container" class="model3d-container"></div>
+                <div class="floating-card card-1">
+                    <div class="card-icon">🤖</div>
+                    <div class="card-text">IA como Parceira</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-text">Trilhas Personalizadas</div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon">🌱</div>
+                    <div class="card-text">Economia Verde</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O Futuro do Trabalho é Agora</h2>
+                <p class="section-subtitle">Preparamos você para carreiras que ainda não existem</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="fade-up">
+                    <div class="stat-number" data-target="2030">0</div>
+                    <div class="stat-label">Ano de Transformação</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-delay="100">
+                    <div class="stat-number" data-target="25">0</div>
+                    <div class="stat-label">% das Profissões Mudarão</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-delay="200">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">Milhões de Oportunidades</div>
+                </div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Reskilling Inteligente</h3>
+                    <p>Trilhas de aprendizado personalizadas com IA, focadas nas habilidades mais demandadas do futuro</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💚</div>
+                    <h3>Transição Justa</h3>
+                    <p>Garantimos que ninguém seja excluído na transição tecnológica. Cada adesão financia uma transição justa</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Economia Verde</h3>
+                    <p>Conectamos você com novos modelos de emprego alinhados à sustentabilidade e alto impacto social</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamification Section -->
+    <section id="gamificacao" class="gamification">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Aprenda sobre IA no Trabalho</h2>
+                <p class="section-subtitle">Teste seus conhecimentos e descubra como usar IA de forma consciente</p>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="currentScore">0</span> / <span id="totalQuestions">5</span> pontos
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="quiz-container" id="quizContainer" style="display: block;">
+                <div class="quiz-question" id="quizQuestion">
+                    <h3 id="questionText" style="opacity: 1; visibility: visible; color: #1f2937;">Carregando pergunta...</h3>
+                </div>
+                <div class="quiz-options" id="quizOptions">
+                    <!-- Options will be generated by JavaScript -->
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="btn btn-primary quiz-next" id="nextButton" style="display: none;">
+                    Próxima Pergunta
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="results-screen" id="resultsScreen" style="display: none;">
+                <div class="result-content">
+                    <div class="result-icon" id="resultIcon">🎉</div>
+                    <h2 id="resultTitle">Parabéns!</h2>
+                    <p id="resultMessage">Você completou o quiz sobre IA no trabalho!</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 2rem;">
+                        <div class="result-badge" id="resultBadge">
+                            <div class="badge-icon">🏆</div>
+                            <div class="badge-text">Explorador de IA</div>
+                        </div>
+                        <button class="btn btn-primary result-restart-btn" onclick="restartQuiz()">
+                            Fazer Novamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Pronto para sua transição?</h2>
+                <p class="cta-text">Junte-se a milhares de profissionais que estão se preparando para o futuro do trabalho</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="scrollToSection('gamificacao')">
+                        Começar Minha Jornada
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="scrollToSection('sobre')">
+                        Explorar Trilhas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text">PathFindr</span>
+                    <p>Transição justa para o futuro do trabalho</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Plataforma</h4>
+                        <ul>
+                            <li><a href="#sobre">Sobre</a></li>
+                            <li><a href="#gamificacao">Aprenda</a></li>
+                            <li><a href="#">Trilhas</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="#">Marketplace</a></li>
+                            <li><a href="#">Assinatura Premium</a></li>
+                            <li><a href="#">Parcerias</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PathFindr. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Load GLTFLoader synchronously before other scripts
+        (function() {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';
+            script.async = false;
+            script.defer = false;
+            
+            script.onload = function() {
+                console.log('GLTFLoader script loaded');
+                // Ensure it's available globally
+                if (typeof GLTFLoader !== 'undefined') {
+                    window.GLTFLoader = GLTFLoader;
+                    console.log('GLTFLoader set as window.GLTFLoader');
+                }
+                // Try THREE namespace
+                if (typeof THREE !== 'undefined') {
+                    if (THREE.GLTFLoader) {
+                        window.GLTFLoader = THREE.GLTFLoader;
+                        console.log('GLTFLoader set from THREE.GLTFLoader');
+                    }
+                }
+            };
+            
+            script.onerror = function() {
+                console.error('Failed to load GLTFLoader from jsdelivr, trying unpkg...');
+                const script2 = document.createElement('script');
+                script2.src = 'https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js';
+                script2.async = false;
+                script2.defer = false;
+                script2.onload = function() {
+                    console.log('GLTFLoader loaded from unpkg');
+                };
+                document.head.appendChild(script2);
+            };
+            
+            document.head.appendChild(script);
+        })();
+    </script>
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="script.js"></script>
+    <script src="model3d.js"></script>
+</body>
+</html>
+

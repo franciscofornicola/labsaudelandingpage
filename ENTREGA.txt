@@ -1,0 +1,23 @@
+PROJETO: PathFindr - Landing Page (Motion Graphics & Game Dev)
+
+NOMES E RMs:
+[Adicione os nomes e RMs dos integrantes do grupo aqui]
+
+LINK DO SITE PUBLICADO:
+[Adicione o link do deploy (Vercel/Netlify/GitHub Pages) aqui após o deploy]
+
+DESCRIÇÃO:
+Landing page desenvolvida integrando Motion Graphics (GSAP 3) e Game Dev (Gamificação) 
+para o projeto PathFindr, focada em conscientização sobre o uso de IA no trabalho.
+
+TECNOLOGIAS:
+- HTML5, CSS3, JavaScript
+- GSAP 3 (ScrollTrigger, TextPlugin)
+- Gamificação com Quiz Interativo
+
+FUNCIONALIDADES:
+- Animações GSAP 3 para melhorar hierarquia visual e legibilidade
+- Quiz gamificado sobre uso consciente de IA no trabalho
+- Design responsivo e moderno
+- Sistema de progresso e badges
+
